@@ -1,0 +1,342 @@
+#VRML_SIM R2023b utf8
+PROTO WarehouseRobotSlavic [
+  field SFVec3f    translation     0 0 0.075
+  field SFRotation rotation        0 0 1 0
+  field SFString   name            "WarehouseRobot"
+  field SFString   controller      "keyboard_controller"
+]
+{
+  Robot {
+  translation IS translation
+  rotation IS rotation
+  name IS name
+  controller IS controller
+  children [
+  Solid {
+    name "base_solid"
+    children [
+      # --- 1. Визуальная часть ---
+      Shape { 
+        appearance PBRAppearance { baseColor 0.8 0.8 0.8 }
+        geometry Box { size 0.6 0.9 0.05 }
+      }
+      Transform { 
+        translation 0 0 0.025 
+        children [
+          Transform { 
+            translation 0 0.35 1
+            children [ 
+              DEF PORTAL_BEAM_SHAPE Shape { 
+                appearance PBRAppearance { baseColor 0.5 0.5 0.6 }
+                geometry Box { size 0.08 0.08 2.0 } 
+              } 
+            ] 
+          }
+          Transform { 
+            translation 0 -0.35 1
+            children [ USE PORTAL_BEAM_SHAPE ] 
+          }
+          Transform { 
+            translation 0 0 2.025
+            children [ 
+              Shape { 
+                appearance PBRAppearance { baseColor 0.5 0.5 0.6 }
+                geometry Box { size 0.05 0.78 0.05 } 
+              } 
+            ] 
+          }
+          Transform { 
+            translation -0.25 0 0.4
+            children [ 
+              DEF SHELF_SHAPE Shape { 
+                appearance PBRAppearance { baseColor 1 1 1 }
+                geometry Box { size 0.5 0.7 0.02 } 
+              } 
+            ] 
+          }
+          Transform { 
+            translation -0.25 0 0.8
+            children [ USE SHELF_SHAPE ] 
+          }
+          Transform { 
+            translation -0.25 0 1.2
+            children [ USE SHELF_SHAPE ] 
+          }
+          Transform { 
+            translation -0.25 0 1.6
+            children [ USE SHELF_SHAPE ] 
+          }
+        ] 
+      }
+      
+      # --- 2. Колеса ---
+      HingeJoint { 
+        jointParameters HingeJointParameters { 
+          axis 0 1 0
+          anchor -0.25 0.46 0 
+        }
+        device RotationalMotor { 
+          name "fl_motor" 
+          maxTorque 100
+        }
+        endPoint Solid { 
+          name "fl_wheel_solid" 
+          translation -0.25 0.46 0 
+          rotation 1 0 0 1.5708 
+          children [ 
+            DEF WHEEL_SHAPE Shape { 
+              appearance PBRAppearance { baseColor 0.1 0.1 0.1 }
+              geometry Cylinder { height 0.05 radius 0.075 } 
+            } 
+          ] 
+          boundingObject USE WHEEL_SHAPE 
+          physics Physics { 
+            density -1
+            mass 1
+          } 
+        } 
+      }
+      HingeJoint { 
+        jointParameters HingeJointParameters { 
+          axis 0 1 0
+          anchor 0.25 0.46 0 
+        }
+        device RotationalMotor { 
+          name "fr_motor" 
+          maxTorque 100
+        }
+        endPoint Solid { 
+          name "fr_wheel_solid" 
+          translation 0.25 0.46 0 
+          rotation 1 0 0 1.5708 
+          children [ USE WHEEL_SHAPE ] 
+          boundingObject USE WHEEL_SHAPE 
+          physics Physics { 
+            density -1
+            mass 1
+          } 
+        } 
+      }
+      HingeJoint { 
+        jointParameters HingeJointParameters { 
+          axis 0 1 0
+          anchor -0.25 -0.46 0 
+        }
+        device RotationalMotor { 
+          name "bl_motor" 
+          maxTorque 100
+        }
+        endPoint Solid { 
+          name "bl_wheel_solid" 
+          translation -0.25 -0.46 0 
+          rotation 1 0 0 1.5708 
+          children [ USE WHEEL_SHAPE ] 
+          boundingObject USE WHEEL_SHAPE 
+          physics Physics { 
+            density -1
+            mass 1
+          } 
+        } 
+      }
+      HingeJoint { 
+        jointParameters HingeJointParameters { 
+          axis 0 1 0
+          anchor 0.25 -0.46 0 
+        }
+        device RotationalMotor { 
+          name "br_motor" 
+          maxTorque 100
+        }
+        endPoint Solid { 
+          name "br_wheel_solid" 
+          translation 0.25 -0.46 0 
+          rotation 1 0 0 1.5708 
+          children [ USE WHEEL_SHAPE ] 
+          boundingObject USE WHEEL_SHAPE 
+          physics Physics { 
+            density -1
+            mass 1
+          } 
+        } 
+      }
+      
+      # --- 3. Сенсоры ---
+      Camera { 
+        name "front_camera"
+        translation 0.3 0 0
+        width 1080
+        height 720
+      } 
+      Camera { 
+        name "rear_camera"
+        translation -0.3 0 0
+        rotation 0 0 1 3.14159
+        width 1080
+        height 720
+      } 
+      Lidar { 
+        name "lidar"
+        translation 0 0 0.1
+      } 
+      Accelerometer { 
+        name "accelerometer"
+      }
+      
+      # --- 4. Манипулятор ---
+      SliderJoint { 
+        jointParameters JointParameters { 
+          axis 0 0 1
+        }
+        device [ 
+          LinearMotor { 
+            name "lift_motor"
+            maxForce 500
+          } 
+          PositionSensor {
+            name "lift_sensor"
+          }
+        ]
+        endPoint Solid {
+          name "lift_carriage"
+          translation 0 0 0.2
+          children [
+            DEF CARRIAGE_SHAPE Shape { 
+              appearance PBRAppearance { baseColor 0.2 0.5 0.8 }
+              geometry Box { size 0.1 0.62 0.15 } 
+            }
+            
+            # Основание манипулятора (увеличено и выдвинуто вперед)
+            Transform {
+              translation 0.05 0 0.075
+              children [
+                Shape {
+                  appearance PBRAppearance { baseColor 0.4 0.4 0.4 }
+                  geometry Box { size 0.25 0.4 0.08 }
+                }
+              ]
+            }
+            
+            # Поворотное основание (увеличено)
+            Transform {
+              translation 0.175 0 0.075
+              children [
+                HingeJoint { 
+                  jointParameters HingeJointParameters { 
+                    axis 0 0 1
+                    anchor 0 0 0
+                  } 
+                  device RotationalMotor { 
+                    name "turntable_motor"
+                    maxTorque 50
+                  }
+                  endPoint Solid { 
+                    name "turntable_base" 
+                    translation 0 0 0
+                    children [ 
+                      # Основание поворотного механизма (увеличено)
+                      Shape { 
+                        appearance PBRAppearance { baseColor 0.6 0.6 0.2 }
+                        geometry Cylinder { height 0.06 radius 0.12 }
+                      }
+                      
+                      # Вертикальная стойка (увеличена)
+                      Transform {
+                        translation 0 0 0.05
+                        children [
+                          Shape {
+                            appearance PBRAppearance { baseColor 0.5 0.5 0.5 }
+                            geometry Box { size 0.1 0.1 0.2 }
+                          }
+                        ]
+                      }
+                      
+                      # Горизонтальная направляющая для выдвижной руки (увеличена)
+                      Transform {
+                        translation 0.15 0 0.16
+                        children [
+                          Shape {
+                            appearance PBRAppearance { baseColor 0.3 0.3 0.3 }
+                            geometry Box { size 0.3 0.25 0.02 }
+                          }
+                          SliderJoint { 
+                            jointParameters JointParameters { 
+                              axis 1 0 0
+                            } 
+                            device [ 
+                              LinearMotor { 
+                                name "extension_motor"
+                                maxForce 100
+                              } 
+                            ]
+                            endPoint Solid { 
+                              name "extension_arm" 
+                              translation 0.15 0 0
+                              children [ 
+                                # Сама рука (увеличена)
+                                Shape { 
+                                  appearance PBRAppearance { baseColor 0.3 0.3 0.3 }
+                                  geometry Box { size 0.5 0.2 0.03 } 
+                                }
+                                # Камера на конце руки
+                                Transform {
+                                  translation 0.0 0 0.1
+                                  children [
+                                    Camera { 
+                                      name "manipulator_camera"
+                                      width 1080
+                                      height 720
+                                      fieldOfView 1.3           
+                                    }
+                                  ]
+                                }
+                              ] 
+                              boundingObject Box { size 0.5 0.2 0.03 }
+                              physics Physics { 
+                                density -1
+                                mass 0.2
+                              } 
+                            } 
+                          }
+                        ]
+                      }
+                    ] 
+                    boundingObject Cylinder { height 0.06 radius 0.12 }
+                    physics Physics { 
+                      density -1
+                      mass 0.5
+                    } 
+                  } 
+                }
+              ]
+            }
+          ]
+          boundingObject USE CARRIAGE_SHAPE
+          physics Physics { 
+            density -1
+            mass 1
+          }
+        }
+      }
+    ]
+    boundingObject Group {
+      children [
+        Box { size 0.6 0.9 0.05 }
+        Pose { translation -0.25 0 0.425 children [ Box { size 0.5 0.7 0.02 } ] }
+        Pose { translation -0.25 0 0.825 children [ Box { size 0.5 0.7 0.02 } ] }
+        Pose { translation -0.25 0 1.225 children [ Box { size 0.5 0.7 0.02 } ] }
+        Pose { translation -0.25 0 1.625 children [ Box { size 0.5 0.7 0.02 } ] }
+      ]
+    }
+    physics Physics { 
+      density -1
+      mass 25
+    }
+  }
+]
+boundingObject Box { size 0.6 0.9 0.05 }
+physics Physics { 
+  density -1
+  mass 1
+}
+}
+}

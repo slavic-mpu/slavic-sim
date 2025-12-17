@@ -1,0 +1,78 @@
+#VRML_SIM R2023b utf8
+
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2023b/projects/objects/backgrounds/protos/TexturedBackground.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2023b/projects/objects/backgrounds/protos/TexturedBackgroundLight.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2023b/projects/objects/floors/protos/RectangleArena.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2023b/projects/objects/tables/protos/Desk.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2023b/projects/objects/factory/containers/protos/CardboardBox.proto"
+EXTERNPROTO "../protos/WarehouseRobotSlavic.proto"
+
+WorldInfo {
+}
+Viewpoint {
+  orientation -0.41363327461144384 0.4162277222043123 0.8097295828872895 1.7741884803801025
+  position -0.26428149920998156 -6.183764744146334 8.17797405656303
+}
+TexturedBackground {
+}
+TexturedBackgroundLight {
+}
+RectangleArena {
+  floorSize 10 15
+}
+Desk {
+  translation -1.24 0 0
+}
+Desk {
+  translation -1.24 -1.4 0
+  name "desk(1)"
+}
+Desk {
+  translation 1.83 0 0
+  name "desk(2)"
+}
+Desk {
+  translation 1.81899 -1.41076 0
+  name "desk(3)"
+}
+CardboardBox {
+  translation -1.2 -0.7266649055199469 0.809012060439596
+  rotation 1 4.081346677319546e-14 -8.164457032517402e-14 0.0005205012618589151
+  size 0.3 0.4 0.2
+  mass 5
+}
+WarehouseRobotSlavic {
+  hidden linearVelocity_0 -6.193336441985874e-17 5.858921162222759e-09 2.4836201471491505e-15
+  hidden angularVelocity_0 -1.0037088682770634e-08 -5.777166394949685e-18 3.1043340829335085e-10
+  hidden position_1_0 1.8701206948107723e-06
+  hidden position_1_1 -1.8697667858447176e-06
+  hidden position_1_2 1.8701075307846624e-06
+  hidden position_1_3 -1.8697799504252544e-06
+  hidden position_1_4 0.09998332384095697
+  hidden rotation_2 0.9999999999991257 9.350569127427092e-07 -9.350603474048412e-07 1.5708000000008744
+  hidden linearVelocity_2 -4.464978719017851e-11 7.586768934677796e-10 -4.5234478780440034e-09
+  hidden angularVelocity_2 -1.0037914288420065e-08 -6.6229556175879946e-12 3.1000247254543627e-10
+  hidden rotation_3 0.9999999999991261 -9.348799589096712e-07 9.348833929218142e-07 1.570800000000874
+  hidden linearVelocity_3 -4.4650094181589885e-11 8.230203553115978e-10 -4.5234477180883115e-09
+  hidden angularVelocity_3 -1.0048515221492338e-08 -6.623040101266014e-12 3.100024367320379e-10
+  hidden rotation_4 0.9999999999991257 9.350503307538313e-07 -9.350537653917862e-07 1.5708000000008744
+  hidden linearVelocity_4 4.4650334467760085e-11 7.586773917910612e-10 4.523453634632468e-09
+  hidden angularVelocity_4 -1.0037918688691974e-08 6.622993882665595e-12 3.100024950770092e-10
+  hidden rotation_5 0.9999999999991261 -9.348865411757616e-07 9.348899752120825e-07 1.570800000000874
+  hidden linearVelocity_5 4.4649878509378496e-11 8.230199245029564e-10 4.523453039254401e-09
+  hidden angularVelocity_5 -1.0048500919790448e-08 6.622961078582976e-12 3.1000246774772565e-10
+  hidden translation_10 0 0 0.299983323840957
+  hidden position_10_0 -9.488957616163152e-07
+  hidden linearVelocity_10 -5.442710812325663e-16 4.2844353001920965e-09 2.129412540628377e-15
+  hidden angularVelocity_10 -1.009372596558678e-08 -1.6690960128219213e-15 5.76208243744121e-10
+  hidden rotation_11 0 0 -0.9999999999999999 9.490062789971118e-07
+  hidden position_11_0 -1.9692455154765874e-08
+  hidden linearVelocity_11 -5.755892769774542e-16 5.551912739376303e-09 1.6249004217481717e-15
+  hidden angularVelocity_11 8.509072926433815e-08 -2.1888520419823163e-14 -9.487747526779213e-06
+  hidden translation_12 0.14999998030754483 0 0
+  hidden linearVelocity_12 -2.535033091574304e-16 -2.8388543956545188e-06 9.499458619566688e-15
+  hidden angularVelocity_12 8.505827794952193e-08 -2.7100397973022103e-14 -9.487656854302484e-06
+  translation -0.0012175493233066714 2.2791460573236962e-10 0.06867176519949492
+  rotation -2.9897263973382803e-07 -0.9999999999999553 -8.230102467154229e-09 0.010042567182860757
+  name "Slavic"
+}

@@ -1,0 +1,62 @@
+#VRML_SIM R2023b utf8
+
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/backgrounds/protos/TexturedBackground.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/backgrounds/protos/TexturedBackgroundLight.proto"
+IMPORTABLE EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/fruits/protos/Apple.proto"
+EXTERNPROTO "../protos/RectangleArena.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/factory/containers/protos/CardboardBox.proto"
+EXTERNPROTO "../protos/WarehouseRobotSlavic.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2023b/projects/objects/tables/protos/Desk.proto"
+
+WorldInfo {
+}
+Viewpoint {
+  orientation -0.3403398280769021 -0.3632146051470883 0.867319982493445 4.523848552750882
+  position 0.4441815349315106 18.208752263823264 19.31747728264654
+}
+TexturedBackground {
+}
+TexturedBackgroundLight {
+}
+RectangleArena {
+  floorSize 10 14
+}
+Desk {
+  translation 1.28 0 0.06
+}
+Desk {
+  translation -2.37 0 0.06
+  name "desk(2)"
+}
+Desk {
+  translation 1.28 1.42 0.06
+  name "desk(1)"
+}
+Desk {
+  translation -2.38 1.42 0.06
+  name "desk(3)"
+}
+CardboardBox {
+  translation 1.2268800447021226 0.7309869813252966 0.8698029737961183
+  rotation -0.004973297598155346 0.9999876323041799 -3.936598770216885e-05 -3.141592653238583
+  size 0.3 0.4 0.2
+  mass 1
+}
+WarehouseRobotSlavic {
+  hidden position_1_0 -18.682932206631815
+  hidden position_1_1 -9.998835043078639
+  hidden position_1_2 9.103343403779855
+  hidden position_1_3 3.5688975590158507
+  hidden position_1_4 0.09998332836072796
+  hidden rotation_2 -0.9930990145810592 -0.08292857383191465 0.08292887844613418 4.705460455274718
+  hidden rotation_3 0.2043206289090567 0.6921883994773761 -0.692190942032006 2.7385010187468697
+  hidden rotation_4 -0.11388734210554287 -0.7025048212452732 0.7025074016943036 3.3683893345502542
+  hidden rotation_5 -0.1516426617513591 0.6989280772722759 -0.6989306445831677 3.4425837133009045
+  hidden translation_10 0 0 0.2999833283607276
+  hidden position_10_0 -0.0006387804805919085
+  hidden rotation_11 0 0 -1 0.0006387804807878537
+  hidden position_11_0 -5.468489202142823e-05
+  hidden translation_12 0.1499453151079786 0 0
+  translation 0.4290086272277557 -1.1550535218270261 0.06867161662504506
+  rotation 0.005010670533514654 -0.004806534748273899 0.9999758949117316 1.6129678262326401
+}
